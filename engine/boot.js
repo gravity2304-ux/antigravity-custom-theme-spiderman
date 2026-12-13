@@ -18,11 +18,12 @@ window.__AGY_LAZY_BOOT__ = function(ctx, forceReplay = false) {
 
     const starfieldUrl = sanitizeCssUrl(resolveMediaUrl(BOOT_ASSETS.starfieldBg || 'assets/starfield-boot-bg.jpg'));
     const iconColorUrl = resolveMediaUrl(BOOT_ASSETS.agyColorIcon || 'assets/agy-icon-color.png');
+    const isSpiderTheme = /^Spider-/i.test(String(st.themeName || ''));
     const voiceUrls = {
       1: resolveMediaUrl(BOOT_ASSETS.voice1 || 'assets/voice/tawa_voice1.mp3'),
       2: resolveMediaUrl(BOOT_ASSETS.voice2 || 'assets/voice/tawa_voice2.mp3'),
       3: resolveMediaUrl(BOOT_ASSETS.voice3 || 'assets/voice/tawa_voice3.mp3'),
-      4: resolveMediaUrl(BOOT_ASSETS.voice4 || 'assets/voice/tawa_voice4.mp3')
+      4: resolveMediaUrl(isSpiderTheme ? 'assets/voice/spiderman_welcome.mp3' : (BOOT_ASSETS.voice4 || 'assets/voice/tawa_voice4.mp3'))
     };
 
     const bootStyle = document.createElement('style');
